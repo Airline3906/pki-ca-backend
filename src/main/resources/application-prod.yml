@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:ca_system}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:ca_user}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expire-hours: 24
+  cors:
+    allowed-origins: ${CORS_ORIGINS:https://your-frontend-domain.com}
+  verify-base-url: ${VERIFY_BASE_URL:https://your-frontend-domain.com/verify}
+  sm2:
+    public-key: ${SM2_PUBLIC_KEY}
+    private-key: ${SM2_PRIVATE_KEY}
+
+aliyun:
+  oss:
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    bucket: airline3906
+    public-domain: https://airline3906.oss-cn-shenzhen.aliyuncs.com
+    access-key-id: ${OSS_ACCESS_KEY_ID}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET}
+
+logging:
+  level:
+    com.pki.ca: info
+    root: warn

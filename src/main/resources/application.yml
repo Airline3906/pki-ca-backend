@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: mysql
+  application:
+    name: ca-backend
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ca_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+app:
+  jwt:
+    secret: ca-system-dev-jwt-secret-key-2026
+    expire-hours: 24
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://1270cu97625nl.vicp.fun,http://127dc497b25nb.vicp.fun}
+  verify-base-url: ${VERIFY_BASE_URL:http://1270cu97625nl.vicp.fun/verify}
+  storage-type: ${APP_STORAGE_TYPE:oss}
+  local-storage-dir: ./uploads
+  sm2:
+    public-key: ${SM2_PUBLIC_KEY}
+    private-key: ${SM2_PRIVATE_KEY}
+
+aliyun:
+  oss:
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    bucket: airline3906
+    public-domain: https://airline3906.oss-cn-shenzhen.aliyuncs.com
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    seal-prefix: seals/
+    certificate-prefix: certificates/
+    student-photo-prefix: students/
+    template-prefix: templates/
+
+logging:
+  level:
+    com.pki.ca: info
